@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>Langdon's Ants</title>
+
+    <style>
+        canvas { border: 1px solid rgb(255, 255, 255); 
+                 background-color: #000000; 
+        }
+        body {
+            background: #000000;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            color: #FFFFFF;
+        }
+        #speedSlider, #windowSlider {
+            width: 800px;
+        }
+        /* Modal styles */
+        #rulesModal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        #rulesModal > div {
+            background: #222;
+            color: #fff;
+            padding: 24px;
+            border-radius: 8px;
+            min-width: 320px;
+            max-width: 90vw;
+            margin: 40px auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Langdon's Ants</h1>
+    <canvas id="canvas" width="800" height="600"></canvas>
+    <div style="margin: 8px 0; display: flex; flex-direction: column; gap: 12px; align-items: center;">
+        <div style="display: flex; align-items: center; width: 100%; max-width: 1100px;">
+            <label for="speedSlider" style="min-width: 180px; text-align: right;">Updates per Second: </label>
+            <input type="range" id="speedSlider" min="1" max="200" value="5" style="vertical-align:middle; width:800px; margin: 0 8px;">
+            <span id="speedValue">5</span>
+        </div>
+        <div style="display: flex; align-items: center; width: 100%; max-width: 1100px;">
+            <label for="windowSlider" style="min-width: 180px; text-align: right;">Window Size: </label>
+            <input type="range" id="windowSlider" min="50" max="300" value="100" style="vertical-align:middle; width:800px; margin: 0 8px;">
+            <span id="windowsizeX">100</span>x<span id="windowsizeY">100</span>
+        </div>
+        <div style="display: flex; align-items: center; width: 100%; max-width: 1100px;">
+            <label for="antCountSlider" style="min-width: 180px; text-align: right;">Number of Ants: </label>
+            <input type="range" id="antCountSlider" min="1" max="20" value="1" style="vertical-align:middle; width:800px; margin: 0 8px;">
+            <span id="antCountValue">1</span>
+        </div>
+    </div>
+
+    <button id="resetBtn">Reset</button>
+    <button id="rulesBtn">Rules</button>
+
+    <!-- Modal for rules -->
+    <div id="rulesModal">
+      <div>
+        <h2>Edit Rules</h2>
+        <form id="rulesForm"></form>
+        <div style="margin-top:16px; text-align:right;">
+          <button type="button" id="closeRulesModal">Cancel</button>
+          <button type="button" id="saveRulesModal">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="ants.js"></script>
+</body>
+</html>
